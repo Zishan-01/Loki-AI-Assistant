@@ -1,0 +1,104 @@
+const btn = document.querySelector('.talk');
+const content = document.querySelector('.content');
+const output = document.getElementById('output');
+const video = document.getElementById('video');
+const faceInfo = document.getElementById('face-info');
+
+// OpenAI API Key (Your provided key)
+const OPENAI_API_KEY = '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';
+
+// Function to call OpenAI API
+async function callOpenAI(prompt) {
+    const url = 'https://api.openai.com/v1/chat/completions';
+    const headers = {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OPENAI_API_KEY}`
+    };
+    
+    const body = JSON.stringify({
+        model: "gpt-3.5-turbo",  // Updated to gpt-3.5-turbo model
+        messages: [{ role: "user", content: prompt }],
+        max_tokens: 150
+    });
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: headers,
+            body: body
+        });
+        const data = await response.json();
+        if (data.choices && data.choices[0].message) {
+            return data.choices[0].message.content.trim();
+        } else {
+            throw new Error('No response from OpenAI');
+        }
+    } catch (error) {
+        console.error('Error with OpenAI API:', error);
+        return 'Sorry, I couldn\'t fetch a response from OpenAI.';
+    }
+}
+
+// Function to speak text
+function speak(text) {
+    const text_speak = new SpeechSynthesisUtterance(text);
+    text_speak.rate = 1;
+    text_speak.volume = 1;
+    text_speak.pitch = 1;
+    window.speechSynthesis.speak(text_speak);
+    output.textContent = text; // Display the output text
+}
+
+// Greet user based on time of day
+function wishMe() {
+    var day = new Date();
+    var hour = day.getHours();
+    if (hour >= 0 && hour < 12) {
+        speak("Good Morning Master...");
+    } else if (hour >= 12 && hour < 17) {
+        speak("Good Afternoon Master...");
+    } else {
+        speak("Good Evening Master...");
+    }
+}
+
+window.addEventListener('load', () => {
+    speak("Initializing LOKI...");
+    wishMe();
+});
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+
+recognition.onresult = (event) => {
+    const currentIndex = event.resultIndex;
+    const transcript = event.results[currentIndex][0].transcript;
+    content.textContent = transcript;
+    takeCommand(transcript.toLowerCase());
+};
+
+btn.addEventListener('click', () => {
+    content.textContent = "Listening...";
+    recognition.start();
+});
+
+async function takeCommand(message) {
+    if (message.includes('hey') || message.includes('hello')) {
+        speak("Hello Sir, I'm LOKI, How May I assist You?");
+    } else if (message.includes("ask openai") || message.includes("ask")) {
+        // Call OpenAI API to handle user query
+        const userQuestion = message.replace('ask', '').trim();
+        speak("Let me ask OpenAI...");
+        const response = await callOpenAI(userQuestion);
+        speak(response); // Speak the response
+        output.textContent = response; // Display OpenAI's response
+    } else if (message.includes("what is") || message.includes("who is") || message.includes("what are")) {
+        const query = message.replace("what is", "").replace("who is", "").replace("what are", "").trim();
+        speak("Let me get that information...");
+        const response = await callOpenAI(`What is ${query}?`);
+        speak(response);
+        output.textContent = response; // Display OpenAI's response
+    } else {
+        // Default fallback to OpenAI when the assistant doesn't have a specific command
+        const response = await callOpenAI(message);
+        speak(response); // Speak the res

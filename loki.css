@@ -1,0 +1,389 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100;200;300;400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial Black", monospace;
+}
+
+body {
+    background-image: url('lokibg2.gif');
+    background-size: cover;
+
+
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+}
+
+.main {
+    min-height: 83vh;
+    position: relative;
+    width: 100%;
+    height: auto;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main .image-container {
+    padding: 10px;
+}
+
+.main .image-container .image {
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main .image-container .image img {
+    width: 250px;
+    align-items: center;
+}
+
+.main .image-container h1 {
+    color: #00bcd4;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 40px;
+}
+
+.main .image-container p {
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main .input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;   /* spread content nicely */
+    gap: 10px;
+    background: #2f2f2f;              /* slightly lighter than black */
+    border-radius: 50px;              /* fully rounded */
+    width: clamp(400px, 70%, 780px);  /* fluid but max width ~ screenshot */
+    height: 52px;                     /* consistent height like ChatGPT bar */
+    margin: 20px auto;
+    padding: 0 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+.main .input:hover {
+    background: #3a3a3a;              /* subtle hover effect */
+}
+
+
+
+
+.main .input .talk {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.main .input .talk:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+
+.main .input .content {
+    flex: 1;
+    display: flex;
+    align-items: center;       /* vertically centers the text */
+    color: #ccc;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    padding-left: 10px;        /* small gap from microphone */
+    margin: 0;                 /* removes default <h1> margin */
+    line-height: 1;            /* tightens vertical spacing */
+}
+
+.main .input.listening {
+    box-shadow: 0 0 10px #00bcd4;
+    background: #383838;
+}
+
+
+
+.output {
+    color: #ffffff;
+    font-size: 18px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #343541;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  z-index: 1000;
+}
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-right: 1rem;
+}
+
+.brand {
+  font-size: 20px;
+}
+
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -250px;
+  width: 250px;
+  height: calc(100% - 60px);
+  background-color: #202123;
+  color: white;
+  transition: left 0.3s ease;
+  padding-top: 1rem;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav ul li {
+  padding: 1rem;
+}
+
+.sidebar nav ul li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.content {
+  margin-top: 60px;
+  padding: 2rem;
+  flex-grow: 1;
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.open ~ .content {
+  margin-left: 250px;
+}
+
+
+
+/* Main Content Styles */
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Footer Styles */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 20px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+}
+
+footer ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+footer ul li {
+    display: inline;
+    margin-left: 20px;
+}
+
+footer ul li a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer ul li a:hover {
+    color: #ff4081;
+    /* Trendy hover color */
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    nav {
+        float: none;
+        text-align: center;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+/* Modal Styles */
+.dialog-modal {
+    display: none;
+    /* Initially hide the modal */
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Black background with opacity */
+    overflow: auto;
+    /* Enable scroll if needed */
+}
+
+.dialog-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 10px;
+}
+
+.close-btn {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.mobile-container {
+    max-width: 480px;
+    margin: auto;
+    background-color: #555;
+    height: 500px;
+    color: white;
+    border-radius: 10px;
+}
+
+.topnav {
+    overflow: hidden;
+    background-color: #1907be8a;
+    position: relative;
+    text-align: left;
+    text-align: center;
+}
+
+
+.topnav #myLinks {
+    display: none;
+    text-align: right;
+    /* Aligns the links to the right */
+}
+
+.topnav a {
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    display: inline-block;
+    /* Change to inline-block for proper alignment */
+}
+
+.topnav a.icon {
+    background: black;
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.topnav a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.active {
+    background-color: #2575fc;
+    color: white;
+
+}
+
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: white;
+    text-align: center;
+}
+
+.chat-box {
+    width: 60%;
+    margin: auto;
+    border: 1px solid #555;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    align-content: center;
+}
+
+.user-input {
+    width: 80%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.send-btn {
+    padding: 10px;
+    cursor: pointer;
+    background: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
